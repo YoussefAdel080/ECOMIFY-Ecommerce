@@ -1,8 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
-import { HeaderComponent } from "./components/header/header.component";
-import { FooterComponent } from "./components/footer/footer.component";
-import { initFlowbite } from 'flowbite'
+import { HeaderComponent } from './components/header/header.component';
+import { FooterComponent } from './components/footer/footer.component';
 import { AuthService } from './core/services/auth.service';
 
 @Component({
@@ -10,7 +9,7 @@ import { AuthService } from './core/services/auth.service';
   standalone: true,
   imports: [RouterOutlet, HeaderComponent, FooterComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
   private auth = inject(AuthService);
@@ -19,9 +18,7 @@ export class AppComponent {
   title = 'Ecommerce';
 
   ngOnInit(): void {
-    initFlowbite();
-
-    if(localStorage.getItem('_token') != null){
+    if (localStorage.getItem('_token') != null) {
       this.auth.setUserData();
       this.router.navigate(['/home']);
     }
