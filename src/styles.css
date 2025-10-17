@@ -1,35 +1,46 @@
-@import 'flowbite';
-@import '../node_modules/font-awesome/css/font-awesome.min.css';
-@import 'ngx-toastr/toastr';
+@import "flowbite";
+@import "../node_modules/font-awesome/css/font-awesome.min.css";
+@import "ngx-toastr/toastr";
+@plugin "flowbite/plugin";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-*{
+* {
   box-sizing: border-box;
 }
-.container{
+.container {
   max-width: 100%;
 }
 
-@media (min-width:576px){
-  .container{max-width: 540px;}
+@media (min-width: 576px) {
+  .container {
+    max-width: 540px;
+  }
 }
 
-@media (min-width:768px){
-  .container{max-width: 720px;}
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
 }
 
-@media (min-width:992px){
-  .container{max-width: 960px;}
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
 }
 
-@media (min-width:1200px){
-  .container{max-width: 1140px;}
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
 }
 
-@media (min-width:1400px){
-  .container{max-width: 1320px;}
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px;
+  }
 }
 
 @layer utilities {
@@ -53,26 +64,26 @@
   }
 }
 
-@media (min-width: 1400px){
-  .flex-basis-adapt{
-    flex-basis: calc((100% - 1.5rem)/4);
+@media (min-width: 1400px) {
+  .flex-basis-adapt {
+    flex-basis: calc((100% - 1.5rem) / 4);
   }
 }
 
-@media (min-width: 992px){
-  .flex-basis-adapt{
-    flex-basis: calc((100% - 1rem)/3);
+@media (min-width: 992px) {
+  .flex-basis-adapt {
+    flex-basis: calc((100% - 1rem) / 3);
   }
 }
 
-@media (min-width:768px) and (max-width: 992px){
-  .flex-basis-adapt{
+@media (min-width: 768px) and (max-width: 992px) {
+  .flex-basis-adapt {
     flex-basis: calc(50% - 0.5rem);
   }
 }
 
-@media (max-width: 768px){
-  .flex-basis-adapt{
+@media (max-width: 768px) {
+  .flex-basis-adapt {
     flex-basis: 100%;
   }
 }
@@ -81,7 +92,7 @@
   box-shadow: 0 0 5px #999999;
 }
 
-.toast-container .ngx-toastr:hover{
+.toast-container .ngx-toastr:hover {
   box-shadow: 0 0 8px #999999;
 }
 
@@ -89,15 +100,20 @@ button.toast-close-button {
   color: black;
 }
 
-.toast-progress{
+.toast-progress {
   opacity: 1;
 }
 
-.ngx-toastr.success .toast-progress{
+.ngx-toastr.success .toast-progress {
   background-color: #4ade80;
 }
 
-.ngx-toastr.danger .toast-progress{
+.ngx-toastr.danger .toast-progress {
   background-color: #ef4444;
 }
-
+.ngx-toastr.warning .toast-progress {
+  background-color: #ffc107;
+}
+.ngx-toastr.info .toast-progress {
+  background-color: #17a2b8;
+}
