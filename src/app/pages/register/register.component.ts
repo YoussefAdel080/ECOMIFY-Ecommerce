@@ -9,7 +9,7 @@ import {
 } from '@angular/forms';
 import { AuthService, IRegisterData } from '../../core/services/auth.service';
 import { Router, RouterLink } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import { ToastingService } from '../../shared/services/toasting.service';
 
 @Component({
   selector: 'app-register',
@@ -19,7 +19,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './register.component.css',
 })
 export class RegisterComponent {
-  private toastr = inject(ToastrService);
+  private toast = inject(ToastingService);
   private auth = inject(AuthService);
   private router = inject(Router);
 
@@ -58,37 +58,14 @@ export class RegisterComponent {
   onRegister() {
     this.auth.register(this.registerForm.value as IRegisterData).subscribe({
       next: (res) => {
-        this.toastr.success(
+        this.toast.success(
           'Welcome aboard! Your account has been created successfully.',
-          'Registration Successful!',
-          {
-            toastClass:
-              'ngx-toastr text-[1rem] bg-white border-l-8 border-[#4ade80] success',
-            titleClass: 'font-bold text-md text-[#4ade80]',
-            messageClass: 'text-black text-[12px] color-[#656565]',
-            extendedTimeOut: 5000,
-            easing: 'ease-in',
-            progressBar: true,
-            closeButton: true,
-            tapToDismiss: true,
-            newestOnTop: false,
-          }
+          'Registration Successful!'
         );
         this.router.navigate(['/login']);
       },
       error: (err) => {
-        this.toastr.error(err.error.message, 'OOPS..!', {
-          toastClass:
-            'ngx-toastr text-[1rem] bg-white border-l-8 border-red-500 danger',
-          titleClass: 'font-bold text-md text-red-500',
-          messageClass: 'text-black text-[12px] color-[#656565]',
-          extendedTimeOut: 5000,
-          easing: 'ease-in',
-          progressBar: true,
-          closeButton: true,
-          tapToDismiss: true,
-          newestOnTop: false,
-        });
+        this.toast.error(err.error.message, 'OOPS..!');
         this.requestError = err.error.message;
       },
     });

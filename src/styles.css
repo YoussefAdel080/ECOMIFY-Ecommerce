@@ -111,3 +111,9 @@ button.toast-close-button {
 .ngx-toastr.danger .toast-progress {
   background-color: #ef4444;
 }
+.ngx-toastr.warning .toast-progress {
+  background-color: #ffc107;
+}
+.ngx-toastr.info .toast-progress {
+  background-color: #17a2b8;
+}

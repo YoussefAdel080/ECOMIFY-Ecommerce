@@ -5,7 +5,7 @@ import { WishlistService } from '../../core/services/wishlist.service';
 import { NgClass } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../core/services/cart.service';
-import { ToastrService } from 'ngx-toastr';
+import { ToastingService } from '../../shared/services/toasting.service';
 
 @Component({
   selector: 'app-product-card',
@@ -15,7 +15,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './product-card.component.css',
 })
 export class ProductCardComponent {
-  private toastr = inject(ToastrService);
+  private toastingService = inject(ToastingService);
   private wishlistService = inject(WishlistService);
   private cartService = inject(CartService);
 
@@ -36,42 +36,16 @@ export class ProductCardComponent {
           next: (res) => {
             this.wishlistService.$wishlistCount.next(res.data.length);
             this.wishlistService.$wishlistProducts.next(res.data);
-            this.toastr.success(
+            this.toastingService.success(
               'This item is now saved in your wishlist for later.',
-              'Added to Wishlist!',
-              {
-                toastClass:
-                  'ngx-toastr text-[1rem] bg-white border-l-8 border-[#4ade80] success',
-                titleClass: 'font-bold text-md text-[#4ade80]',
-                messageClass: 'text-black text-[12px] color-[#656565]',
-                extendedTimeOut: 5000,
-                easing: 'ease-in',
-                progressBar: true,
-                closeButton: true,
-                tapToDismiss: true,
-                newestOnTop: false,
-              }
+              'Added to Wishlist!'
             );
-            console.log(res);
           },
           error: (err) => {
-            this.toastr.error(
+            this.toastingService.error(
               'There was an issue adding the item. Check your connection and try again.',
-              'Add to Wishlist Failed',
-              {
-                toastClass:
-                  'ngx-toastr text-[1rem] bg-white border-l-8 border-red-500 danger',
-                titleClass: 'font-bold text-md text-red-500',
-                messageClass: 'text-black text-[12px] color-[#656565]',
-                extendedTimeOut: 5000,
-                easing: 'ease-in',
-                progressBar: true,
-                closeButton: true,
-                tapToDismiss: true,
-                newestOnTop: false,
-              }
+              'Add to Wishlist Failed'
             );
-            console.log(err);
           },
         });
     } else {
@@ -81,40 +55,15 @@ export class ProductCardComponent {
           next: (res) => {
             this.wishlistService.$wishlistCount.next(res.data.length);
             this.wishlistService.$wishlistProducts.next(res.data);
-            this.toastr.success(
+            this.toastingService.success(
               'This item is no longer in your wishlist.',
-              'Removed from Wishlist',
-              {
-                toastClass:
-                  'ngx-toastr text-[1rem] bg-white border-l-8 border-[#4ade80]-500 success',
-                titleClass: 'font-bold text-md text-red-500',
-                messageClass: 'text-black text-[12px] color-[#656565]',
-                extendedTimeOut: 5000,
-                easing: 'ease-in',
-                progressBar: true,
-                closeButton: true,
-                tapToDismiss: true,
-                newestOnTop: false,
-              }
+              'Removed from Wishlist'
             );
-            console.log(res);
           },
           error: (err) => {
-            this.toastr.error(
+            this.toastingService.error(
               'There was an issue removing the item. Check your connection and try again.',
-              'Remove from Wishlist Failed',
-              {
-                toastClass:
-                  'ngx-toastr text-[1rem] bg-white border-l-8 border-red-500 danger',
-                titleClass: 'font-bold text-md text-red-500',
-                messageClass: 'text-black text-[12px] color-[#656565]',
-                extendedTimeOut: 5000,
-                easing: 'ease-in',
-                progressBar: true,
-                closeButton: true,
-                tapToDismiss: true,
-                newestOnTop: false,
-              }
+              'Remove from Wishlist Failed'
             );
           },
         });
@@ -125,39 +74,15 @@ export class ProductCardComponent {
     this.cartService.addCart(this.product()?._id as string).subscribe({
       next: (res) => {
         this.cartService.$cartCount.next(res.numOfCartItems);
-        this.toastr.success(
+        this.toastingService.success(
           'The item has been successfully added to your cart.',
-          'Added to Cart!',
-          {
-            toastClass:
-              'ngx-toastr text-[1rem] bg-white border-l-8 border-[#4ade80] success',
-            titleClass: 'font-bold text-md text-[#4ade80]',
-            messageClass: 'text-black text-[12px] color-[#656565]',
-            extendedTimeOut: 5000,
-            easing: 'ease-in',
-            progressBar: true,
-            closeButton: true,
-            tapToDismiss: true,
-            newestOnTop: false,
-          }
+          'Added to Cart!'
         );
       },
       error: (err) => {
-        this.toastr.error(
+        this.toastingService.error(
           'Couldn’t add the item to your cart. Please check your connection and try again.',
-          'Add to Cart Failed',
-          {
-            toastClass:
-              'ngx-toastr text-[1rem] bg-white border-l-8 border-red-500 danger',
-            titleClass: 'font-bold text-md text-red-500',
-            messageClass: 'text-black text-[12px] color-[#656565]',
-            extendedTimeOut: 5000,
-            easing: 'ease-in',
-            progressBar: true,
-            closeButton: true,
-            tapToDismiss: true,
-            newestOnTop: false,
-          }
+          'Add to Cart Failed'
         );
       },
     });
