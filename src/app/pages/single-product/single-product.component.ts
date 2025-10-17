@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ImageGalleryComponent } from '../../shared/components/image-gallery/image-gallery.component';
 import { ActivatedRoute } from '@angular/router';
 import { IProduct } from '../../core/services/products.service';
-import { RatingDirective } from '../../core/directives/rating.directive';
+import { RatingDirective } from '../../shared/directives/rating.directive';
 import { WishlistService } from '../../core/services/wishlist.service';
 import { NgClass } from '@angular/common';
 import { CartService } from '../../core/services/cart.service';

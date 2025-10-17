@@ -1,6 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { IProduct } from '../../../core/services/products.service';
-import { RatingDirective } from '../../../core/directives/rating.directive';
+import { RatingDirective } from '../../../shared/directives/rating.directive';
 import { WishlistService } from '../../../core/services/wishlist.service';
 import { NgClass } from '@angular/common';
 import { RouterLink } from '@angular/router';
