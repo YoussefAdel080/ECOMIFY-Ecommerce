@@ -8,7 +8,7 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { IProduct } from '../../core/services/products.service';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { ProductCardComponent } from '../../components/product-card/product-card.component';
+import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime } from 'rxjs';
 

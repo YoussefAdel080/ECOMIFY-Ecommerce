@@ -1,21 +1,21 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ICategory } from '../../core/services/category.service';
-import { CategoryCardComponent } from '../../components/category-card/category-card.component';
+import { CategoryCardComponent } from '../../shared/components/category-card/category-card.component';
 
 @Component({
   selector: 'app-categories',
   standalone: true,
-  imports: [CategoryCardComponent,RouterLink],
+  imports: [CategoryCardComponent, RouterLink],
   templateUrl: './categories.component.html',
-  styleUrl: './categories.component.css'
+  styleUrl: './categories.component.css',
 })
 export class CategoriesComponent {
   private route = inject(ActivatedRoute);
 
-  categories!:ICategory[];
+  categories!: ICategory[];
 
-  constructor(){
+  constructor() {
     this.categories = this.route.snapshot.data['categories'];
   }
 }
