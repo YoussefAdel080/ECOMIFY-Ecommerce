@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ImageGalleryComponent } from '../../components/image-gallery/image-gallery.component';
+import { ImageGalleryComponent } from '../../shared/components/image-gallery/image-gallery.component';
 import { ActivatedRoute } from '@angular/router';
 import { IProduct } from '../../core/services/products.service';
 import { RatingDirective } from '../../core/directives/rating.directive';
